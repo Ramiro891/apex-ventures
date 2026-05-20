@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+  <title>Proyectos — Apex Ventures</title>
+  <meta name="description" content="Catálogo de proyectos desarrollados por Apex Ventures.">
+
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/proyectos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Apex Ventures">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#sobre-nosotros">Nosotros</a></li>
+      <li><a href="index.html#servicios">Servicios</a></li>
+      <li><a href="index.html#tecnologias">Tecnologías</a></li>
+      <li><a href="proyectos.html" class="active">Proyectos</a></li>
+      <li><a href="index.html#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  </nav>
+
+  <!-- ===================== PAGE HEADER ===================== -->
+  <header class="page-header">
+    <div class="page-header-bg"></div>
+
+    <div class="page-header-content">
+      <span class="section-label">// Nuestro Trabajo</span>
+      <h1 class="page-header-title">
+        Proyectos que
+        <span>hablan por sí solos.</span>
+      </h1>
+      <p class="page-header-sub">
+        Cada proyecto nació de un problema real y fue resuelto con código limpio,
+        metodología y mucho café. Aquí está la evidencia.
+      </p>
+    </div>
+
+    <!-- Esquinas decorativas -->
+    <div class="hero-corner hero-corner--tl"></div>
+    <div class="hero-corner hero-corner--tr"></div>
+    <div class="hero-corner hero-corner--bl"></div>
+    <div class="hero-corner hero-corner--br"></div>
+  </header>
+
+  <!-- ===================== FILTROS ===================== -->
+  <div class="filters-bar" id="filtersBar">
+    <div class="filters-inner">
+      <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="Web App">Web App</button>
+      <button class="filter-btn" data-filter="Mobile App">Mobile App</button>
+      <button class="filter-btn" data-filter="Backend">Backend</button>
+      <button class="filter-btn" data-filter="Sistema Interno">Sistema Interno</button>
+      <button class="filter-btn" data-filter="IoT">IoT</button>
+      <button class="filter-btn" data-filter="Automatización">Automatización</button>
+    </div>
+  </div>
+
+  <!-- ===================== GRID DE PROYECTOS ===================== -->
+  <main class="projects-page-main">
+
+    <!-- Contador de resultados -->
+    <div class="results-bar">
+      <span id="results-count">Cargando proyectos...</span>
+    </div>
+
+    <!-- Grid -->
+    <div class="projects-page-grid" id="projects-page-container">
+      <!-- proyectos.js los inserta aquí -->
+    </div>
+
+  </main>
+
+  <!-- ===================== MODAL DETALLE ===================== -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+
+      <div class="modal-thumb" id="modalThumb"></div>
+
+      <div class="modal-body">
+        <div class="modal-tags" id="modalTags"></div>
+        <h2 class="modal-title" id="modal-title"></h2>
+
+        <div class="modal-section">
+          <span class="modal-section-label">Descripción</span>
+          <p id="modalDescription"></p>
+        </div>
+
+        <div class="modal-section">
+          <span class="modal-section-label">Propósito</span>
+          <p id="modalPurpose"></p>
+        </div>
+
+        <div class="modal-section">
+          <span class="modal-section-label">Tecnologías utilizadas</span>
+          <div class="modal-tech-pills" id="modalTech"></div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="modal-price-box">
+            <span class="modal-price-label">Rango de inversión</span>
+            <span class="modal-price" id="modalPrice"></span>
+          </div>
+          <a href="#" class="btn-primary" id="modalLink" target="_blank" rel="noopener noreferrer">
+            Ver proyecto →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="Apex Ventures">
+      <span>APEX VENTURES</span>
+    </div>
+    <p class="footer-text">The sky is not the limit — 2026</p>
+    <div class="footer-links">
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="index.html">Inicio</a>
+    </div>
+  </footer>
+
+  <script src="js/proyectos.js" type="module"></script>
+</body>
+</html>

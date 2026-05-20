@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+  <!-- IMPORTANTE: evita que Google indexe esta página -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <title>Panel Admin — Apex Ventures</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ===================== PANTALLA DE LOGIN ===================== -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-bg"></div>
+
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="../images/logo.png" alt="Apex Ventures">
+      </div>
+
+      <h1 class="login-title">Acceso Admin</h1>
+      <p class="login-sub">Panel privado — solo personal autorizado</p>
+
+      <div class="login-form" id="loginForm">
+
+        <div class="form-group">
+          <label for="adminPass">Contraseña</label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="adminPass"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              maxlength="64">
+            <button class="toggle-pass" id="togglePass" type="button" aria-label="Mostrar contraseña">👁</button>
+          </div>
+        </div>
+
+        <!-- Mensaje de error -->
+        <div class="login-error" id="loginError"></div>
+
+        <!-- Barra de intentos -->
+        <div class="attempts-bar" id="attemptsBar" style="display:none">
+          <span id="attemptsText"></span>
+        </div>
+
+        <button class="btn-primary btn-full" id="loginBtn" type="button">
+          Ingresar al panel
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== PANEL ADMIN ===================== -->
+  <div class="admin-panel" id="adminPanel" style="display:none">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-logo">
+        <img src="../images/logo.png" alt="Apex Ventures">
+        <span>Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-btn active" data-tab="projects">
+          📁 Proyectos
+        </button>
+        <button class="sidebar-btn" data-tab="add">
+          ➕ Agregar Proyecto
+        </button>
+        <button class="sidebar-btn" data-tab="stats">
+          📊 Estadísticas
+        </button>
+      </nav>
+
+      <button class="sidebar-logout" id="logoutBtn">
+        🚪 Cerrar sesión
+      </button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="admin-main">
+
+      <!-- Header del panel -->
+      <div class="admin-header">
+        <div>
+          <h2 class="admin-title" id="panelTitle">Proyectos</h2>
+          <p class="admin-sub" id="panelSub">Gestiona el catálogo de proyectos</p>
+        </div>
+        <a href="../index.html" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+          Ver sitio →
+        </a>
+      </div>
+
+      <!-- ===== TAB: LISTA DE PROYECTOS ===== -->
+      <div class="tab-content active" id="tab-projects">
+        <div class="admin-projects-list" id="adminProjectsList">
+          <!-- admin.js los inserta aquí -->
+        </div>
+      </div>
+
+      <!-- ===== TAB: AGREGAR PROYECTO ===== -->
+      <div class="tab-content" id="tab-add">
+        <div class="admin-form-card">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pName">Nombre del proyecto *</label>
+              <input type="text" id="pName" placeholder="Ej: Sistema de punto de venta" maxlength="100">
+            </div>
+            <div class="form-group">
+              <label for="pCategory">Categoría *</label>
+              <select id="pCategory">
+                <option value="">Selecciona una categoría</option>
+                <option value="Web App">Web App</option>
+                <option value="Mobile App">Mobile App</option>
+                <option value="Backend">Backend</option>
+                <option value="Sistema Interno">Sistema Interno</option>
+                <option value="IoT">IoT</option>
+                <option value="Automatización">Automatización</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pDescription">Descripción *</label>
+            <textarea id="pDescription" placeholder="¿Qué hace el proyecto? ¿Cómo funciona?" rows="3" maxlength="500"></textarea>
+            <span class="char-count" id="descCount">0 / 500</span>
+          </div>
+
+          <div class="form-group">
+            <label for="pPurpose">Propósito / Problema que resuelve *</label>
+            <textarea id="pPurpose" placeholder="¿Qué problema resuelve para el cliente?" rows="3" maxlength="500"></textarea>
+            <span class="char-count" id="purposeCount">0 / 500</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pTech">Tecnologías (separadas por coma) *</label>
+              <input type="text" id="pTech" placeholder="Ej: React, Node.js, MySQL" maxlength="200">
+            </div>
+            <div class="form-group">
+              <label for="pPrice">Rango de precio *</label>
+              <input type="text" id="pPrice" placeholder="Ej: $8,000 – $15,000 MXN" maxlength="60">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pEmoji">Emoji representativo</label>
+              <input type="text" id="pEmoji" placeholder="Ej: 🚀" maxlength="4">
+            </div>
+            <div class="form-group">
+              <label for="pLink">Link del proyecto (opcional)</label>
+              <input type="url" id="pLink" placeholder="https://..." maxlength="200">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pImage">Imagen del proyecto (opcional)</label>
+            <div class="image-upload-area" id="imageUploadArea">
+              <input type="file" id="pImage" accept="image/jpeg,image/png,image/webp" style="display:none">
+              <div class="image-placeholder" id="imagePlaceholder">
+                <span>🖼️</span>
+                <p>Haz click o arrastra una imagen aquí</p>
+                <small>JPG, PNG o WebP — máx 2MB</small>
+              </div>
+              <img src="" alt="Preview" id="imagePreview" style="display:none">
+            </div>
+            <button class="btn-remove-img" id="removeImage" style="display:none">
+              Eliminar imagen
+            </button>
+          </div>
+
+          <div class="form-group form-check">
+            <label class="check-label">
+              <input type="checkbox" id="pFeatured">
+              <span>Marcar como proyecto destacado</span>
+            </label>
+          </div>
+
+          <!-- Error del formulario -->
+          <div class="form-error" id="formError"></div>
+
+          <div class="form-actions">
+            <button class="btn-secondary" id="clearFormBtn" type="button">Limpiar</button>
+            <button class="btn-primary" id="saveProjectBtn" type="button">
+              Guardar proyecto
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===== TAB: ESTADÍSTICAS ===== -->
+      <div class="tab-content" id="tab-stats">
+        <div class="stats-grid">
+          <div class="stat-admin-card">
+            <span class="stat-admin-num" id="totalProjects">0</span>
+            <span class="stat-admin-label">Proyectos guardados</span>
+          </div>
+          <div class="stat-admin-card">
+            <span class="stat-admin-num" id="featuredProjects">0</span>
+            <span class="stat-admin-label">Proyectos destacados</span>
+          </div>
+          <div class="stat-admin-card">
+            <span class="stat-admin-num" id="totalCategories">0</span>
+            <span class="stat-admin-label">Categorías distintas</span>
+          </div>
+        </div>
+
+        <div class="stats-breakdown" id="statsBreakdown">
+          <!-- admin.js lo llena -->
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal confirmación eliminar -->
+  <div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+      <h3>¿Eliminar proyecto?</h3>
+      <p>Esta acción no se puede deshacer.</p>
+      <div class="confirm-actions">
+        <button class="btn-secondary" id="confirmCancel">Cancelar</button>
+        <button class="btn-danger" id="confirmDelete">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth.js" type="module"></script>
+  <script src="../js/admin.js" type="module"></script>
+</body>
+</html>

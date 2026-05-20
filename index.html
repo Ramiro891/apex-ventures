@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+
+  <title>Apex Ventures — The sky is not the limit</title>
+  <meta name="description" content="Empresa de desarrollo de software. Aplicaciones web, móviles, sistemas internos y más.">
+
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">
+      <img src="images/logo.png" alt="Apex Ventures">
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre-nosotros">Nosotros</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#tecnologias">Tecnologías</a></li>
+      <li><a href="proyectos.html">Proyectos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="inicio">
+
+    <!-- Canvas de partículas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Esquinas decorativas del logo -->
+    <div class="hero-corner hero-corner--tl"></div>
+    <div class="hero-corner hero-corner--tr"></div>
+    <div class="hero-corner hero-corner--bl"></div>
+    <div class="hero-corner hero-corner--br"></div>
+
+    <!-- Diamantes flotantes -->
+    <div class="hero-diamond"></div>
+    <div class="hero-diamond"></div>
+    <div class="hero-diamond"></div>
+
+    <div class="hero-content">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Disponibles para nuevos proyectos
+      </div>
+
+      <h1>
+        We Build
+        <span class="line-outline">Digital</span>
+        Futures.
+      </h1>
+
+      <p class="hero-slogan">
+        <span class="typewriter"></span>
+        <span class="static-text"></span>
+      </p>
+
+      <div class="hero-buttons">
+        <a href="proyectos.html" class="btn-primary">Ver Portafolio</a>
+        <a href="#contacto" class="btn-secondary">Contáctanos</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===================== STATS ===================== -->
+  <div class="stats" id="stats">
+    <div class="stat">
+      <span class="stat-num" id="stat-proyectos">0</span>
+      <span class="stat-label">Proyectos Completados</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-clientes">0</span>
+      <span class="stat-label">Clientes Satisfechos</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-tech">0</span>
+      <span class="stat-label">Tecnologías Dominadas</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="stat-años">0</span>
+      <span class="stat-label">Años de Experiencia</span>
+    </div>
+  </div>
+
+  <!-- ===================== SOBRE NOSOTROS ===================== -->
+  <section class="section" id="sobre-nosotros">
+    <span class="section-label reveal">// Quiénes somos</span>
+    <h2 class="section-title reveal">Un equipo joven con<br><span>ambición sin límites.</span></h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="reveal reveal-delay-1">
+          Somos <strong>Apex Ventures</strong>, una empresa de desarrollo de software
+          fundada por jóvenes apasionados por la tecnología. Aunque somos nuevos en
+          el mercado, traemos formación sólida, metodologías modernas y las ganas
+          de demostrar que <span class="about-highlight">la edad no define la calidad del trabajo.</span>
+        </p>
+        <p class="reveal reveal-delay-2">
+          Nuestro equipo está compuesto por desarrolladores con experiencia en
+          proyectos reales — aplicaciones web, móviles, sistemas internos, IoT y redes.
+          Trabajamos con metodologías ágiles como <strong>Scrum y Kanban</strong>,
+          y documentamos cada proyecto para garantizar transparencia total con el cliente.
+        </p>
+        <p class="reveal reveal-delay-3">
+          <span class="about-highlight">The sky is not the limit</span> —
+          y lo decimos en serio.
+        </p>
+      </div>
+
+      <div class="about-cards-col">
+        <div class="about-card reveal reveal-delay-1">
+          <h3>🎓 Formación Académica</h3>
+          <div class="about-item">
+            <span class="about-item-icon">🏫</span>
+            <div class="about-item-text">
+              <strong>Técnico Superior en TI</strong>
+              Área: Desarrollo de Software
+            </div>
+          </div>
+          <div class="about-item">
+            <span class="about-item-icon">🎓</span>
+            <div class="about-item-text">
+              <strong>Ingeniería en Desarrollo y Gestión de Software</strong>
+              UTSJR — Universidad Tecnológica de San Juan del Río (2023–2027)
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card reveal reveal-delay-2" style="margin-top: 1rem;">
+          <h3>⚙️ Metodologías de Trabajo</h3>
+          <div class="about-item">
+            <span class="about-item-icon">📋</span>
+            <div class="about-item-text">
+              <strong>Scrum & Kanban</strong>
+              Entregas iterativas y organizadas
+            </div>
+          </div>
+          <div class="about-item">
+            <span class="about-item-icon">📊</span>
+            <div class="about-item-text">
+              <strong>Diagramas Gantt</strong>
+              Planificación visual de proyectos
+            </div>
+          </div>
+          <div class="about-item">
+            <span class="about-item-icon">📁</span>
+            <div class="about-item-text">
+              <strong>Documentación completa</strong>
+              Cada proyecto entregado con su documentación
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TECNOLOGÍAS ===================== -->
+  <div class="tech-section" id="tecnologias">
+    <div style="max-width: 1300px; margin: 0 auto;">
+      <span class="section-label reveal">// Nuestro Stack</span>
+      <h2 class="section-title reveal">Tecnologías que<br><span>dominamos.</span></h2>
+
+      <div class="tech-categories">
+
+        <div class="tech-category reveal">
+          <span class="tech-category-name">Frontend</span>
+          <div class="tech-pills">
+            <span class="tech-pill">HTML5</span>
+            <span class="tech-pill">CSS3</span>
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Etc..</span>
+          </div>
+        </div>
+
+        <div class="tech-category reveal reveal-delay-1">
+          <span class="tech-category-name">Backend</span>
+          <div class="tech-pills">
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">Java</span>
+            <span class="tech-pill">Etc..</span>
+          </div>
+        </div>
+
+        <div class="tech-category reveal reveal-delay-2">
+          <span class="tech-category-name">Bases de Datos</span>
+          <div class="tech-pills">
+            <span class="tech-pill">MySQL</span>
+            <span class="tech-pill">MongoDB</span>
+            <span class="tech-pill">Workbench</span>
+            <span class="tech-pill">FireBase</span>
+            <span class="tech-pill">Etc..</span>
+          </div>
+        </div>
+
+        <div class="tech-category reveal reveal-delay-3">
+          <span class="tech-category-name">Mobile & Otros</span>
+          <div class="tech-pills">
+            <span class="tech-pill">Android Studio</span>
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Máquinas Virtuales</span>
+            <span class="tech-pill">IoT</span>
+            <span class="tech-pill">Redes</span>
+            <span class="tech-pill">Etc..</span>
+          </div>
+        </div>
+
+        <div class="tech-category reveal reveal-delay-1">
+          <span class="tech-category-name">Herramientas</span>
+          <div class="tech-pills">
+            <span class="tech-pill">GitHub</span>
+            <span class="tech-pill">Jira</span>
+            <span class="tech-pill">Notion</span>
+            <span class="tech-pill">OWASP ZAP</span>
+            <span class="tech-pill">VS Code</span>
+            <span class="tech-pill">Y más..</span>
+          </div>
+        </div>
+
+        <div class="tech-category reveal reveal-delay-2">
+          <span class="tech-category-name">Metodologías</span>
+          <div class="tech-pills">
+            <span class="tech-pill">Scrum</span>
+            <span class="tech-pill">Kanban</span>
+            <span class="tech-pill">Gantt</span>
+            <span class="tech-pill">POO</span>
+            <span class="tech-pill">Documentación técnica</span>
+            <span class="tech-pill">Entre otras</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SERVICIOS ===================== -->
+  <section class="section section-full" id="servicios">
+    <div style="max-width: 1300px; margin: 0 auto;">
+      <span class="section-label reveal">// Lo que hacemos</span>
+      <h2 class="section-title reveal">Servicios que<br><span>transforman negocios.</span></h2>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🌐</div>
+          <h3>Desarrollo Web</h3>
+          <p>Sitios y aplicaciones web rápidas, modernas y escalables adaptadas a tu negocio.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">📱</div>
+          <h3>Apps Móviles</h3>
+          <p>Aplicaciones Android e iOS. Experiencia de usuario excepcional.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">⚙️</div>
+          <h3>Backend & APIs</h3>
+          <p>Arquitecturas robustas con Node.js, Python o Java. APIs REST bien documentadas.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">🗄️</div>
+          <h3>Bases de Datos</h3>
+          <p>Diseño, modelado y optimización de bases de datos relacionales y no relacionales.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🤖</div>
+          <h3>Automatización</h3>
+          <p>Scripts y bots en Python que eliminan tareas repetitivas y ahorran tiempo real.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🔌</div>
+          <h3>IoT & Redes</h3>
+          <p>Soluciones de Internet de las Cosas y configuración de infraestructura de redes.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">🛡️</div>
+          <h3>Auditoría de Seguridad</h3>
+          <p>Análisis de vulnerabilidades. Identificamos riesgos antes que los atacantes.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">📋</div>
+          <h3>Sistemas Internos</h3>
+          <p>Software a medida para gestión interna: inventarios, reportes, dashboards y más.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PROYECTOS RECIENTES ===================== -->
+  <div class="home-projects" id="proyectos-home">
+    <div style="max-width: 1300px; margin: 0 auto;">
+      <div class="home-projects-header">
+        <div>
+          <span class="section-label reveal">// Nuestro Trabajo</span>
+          <h2 class="section-title reveal" style="margin-bottom: 0;">Proyectos<br><span>recientes.</span></h2>
+        </div>
+        <a href="proyectos.html" class="btn-secondary reveal">Ver todos →</a>
+      </div>
+
+      <!-- Las cards las genera main.js -->
+      <div class="projects-grid-home" id="projects-home-container"></div>
+    </div>
+  </div>
+
+  <!-- ===================== CONTACTO ===================== -->
+  <section class="contact-section" id="contacto">
+    <div class="contact-box reveal">
+      <span class="section-label">// Hablemos</span>
+      <h2 class="section-title" style="font-size: clamp(1.8rem, 3.5vw, 2.8rem);">
+        ¿Tienes un proyecto<br><span>en mente?</span>
+      </h2>
+      <p class="section-sub" style="margin: 1rem auto; text-align: center;">
+        Somos un equipo joven, apasionado y sin miedo a los desafíos.<br>
+        Cuéntanos tu idea y la hacemos realidad.
+      </p>
+
+      <a href="mailto:hola@apexventures.dev" class="contact-email">
+        apexventures@gmail.com
+      </a>
+
+      <div class="contact-buttons">
+        <a href="mailto:hola@apexventures.dev" class="btn-primary">Enviar mensaje</a>
+        <a href="https://wa.me/4272772937"
+           class="btn-secondary"
+           target="_blank"
+           rel="noopener noreferrer">WhatsApp</a>
+      </div>
+
+      <div class="contact-meta">
+        <div class="contact-meta-item">
+          <span class="contact-meta-num">24h</span>
+          <span class="contact-meta-label">Tiempo de respuesta</span>
+        </div>
+        <div class="contact-meta-item">
+          <span class="contact-meta-num">100%</span>
+          <span class="contact-meta-label">Compromiso</span>
+        </div>
+        <div class="contact-meta-item">
+          <span class="contact-meta-num">∞</span>
+          <span class="contact-meta-label">Posibilidades</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="footer-logo">
+      <img src="images/logo.png" alt="Apex Ventures">
+      <span>APEX VENTURES</span>
+    </div>
+    <p class="footer-text">The sky is not the limit — 2026</p>
+    <div class="footer-links">
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="proyectos.html">Proyectos</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,395 @@
+/* =============================================
+   PAGE HEADER
+============================================= */
+.page-header {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 10rem 2rem 5rem;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .page-header-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%,
+        rgba(212, 129, 154, 0.08) 0%,
+        transparent 65%),
+      radial-gradient(ellipse 50% 40% at 20% 80%,
+        rgba(201, 168, 76, 0.06) 0%,
+        transparent 50%);
+    pointer-events: none;
+  }
+  
+  .page-header-content {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+  }
+  
+  .page-header-content .section-label {
+    animation: fade-up 0.7s ease both;
+  }
+  
+  .page-header-title {
+    font-family: var(--font-title);
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+    margin: 1rem 0;
+    animation: fade-up 0.7s 0.1s ease both;
+  }
+  
+  .page-header-title span {
+    display: block;
+    -webkit-text-stroke: 2px var(--gold);
+    color: transparent;
+  }
+  
+  .page-header-sub {
+    color: var(--cream-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+    animation: fade-up 0.7s 0.2s ease both;
+  }
+  
+  /* =============================================
+     FILTROS
+  ============================================= */
+  .filters-bar {
+    position: sticky;
+    top: 70px;
+    z-index: 50;
+    background: rgba(18, 14, 8, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 0;
+  }
+  
+  .filters-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  
+  .filter-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--cream-muted);
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: all var(--transition);
+  }
+  
+  .filter-btn:hover {
+    border-color: var(--rose);
+    color: var(--rose-light);
+    background: var(--rose-subtle);
+  }
+  
+  .filter-btn.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-color: transparent;
+    color: var(--bg-main);
+    font-weight: 700;
+  }
+  
+  /* =============================================
+     MAIN Y GRID
+  ============================================= */
+  .projects-page-main {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 3rem 3rem 6rem;
+  }
+  
+  .results-bar {
+    margin-bottom: 2rem;
+  }
+  
+  #results-count {
+    color: var(--cream-muted);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+  }
+  
+  #results-count span {
+    color: var(--gold);
+    font-weight: 700;
+  }
+  
+  .projects-page-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  /* Card en página de proyectos — más info que en home */
+  .projects-page-grid .project-card {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .projects-page-grid .project-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .projects-page-grid .project-desc {
+    flex: 1;
+    /* Muestra texto completo en esta página */
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+  
+  /* Technologies en la card */
+  .project-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  
+  .project-tech-tag {
+    font-size: 0.68rem;
+    color: var(--cream-muted);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+  
+  /* Sin proyectos en esta categoría */
+  .no-projects-filter {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--cream-muted);
+  }
+  
+  .no-projects-filter p {
+    font-size: 1.1rem;
+    margin-top: 0.5rem;
+  }
+  
+  /* =============================================
+     MODAL DETALLE DEL PROYECTO
+  ============================================= */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: fade-in 0.2s ease;
+  }
+  
+  .modal-overlay.active {
+    display: flex;
+  }
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  
+  .modal-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modal-up 0.3s ease;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+  
+  @keyframes modal-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    color: var(--cream-muted);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+    z-index: 1;
+  }
+  
+  .modal-close:hover {
+    background: rgba(212, 129, 154, 0.15);
+    border-color: var(--rose);
+    color: var(--rose-light);
+  }
+  
+  .modal-thumb {
+    height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  
+  /* Línea degradada arriba del modal */
+  .modal-thumb::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+  }
+  
+  .modal-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+  }
+  
+  .modal-body {
+    padding: 2rem;
+  }
+  
+  .modal-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  
+  .modal-title {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  
+  .modal-section {
+    margin-bottom: 1.5rem;
+  }
+  
+  .modal-section-label {
+    display: block;
+    color: var(--rose);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  
+  .modal-section p {
+    color: var(--cream-muted);
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+  
+  .modal-tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  
+  .modal-price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  
+  .modal-price-label {
+    color: var(--cream-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  
+  .modal-price {
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  
+  /* =============================================
+     RESPONSIVE
+  ============================================= */
+  @media (max-width: 768px) {
+    .filters-inner {
+      padding: 0 1.5rem;
+    }
+  
+    .projects-page-main {
+      padding: 2rem 1.5rem 4rem;
+    }
+  
+    .projects-page-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .modal-box {
+      max-height: 95vh;
+    }
+  
+    .modal-body {
+      padding: 1.5rem;
+    }
+  
+    .modal-footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
